@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VYBE | Interior Design & Architecture</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700&display=swap">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            color: #1a1a1a;
+        }
+        body[dir="rtl"] {
+            direction: rtl;
+            font-family: 'Cairo', sans-serif;
+        }
+        .rtl-support {
+            font-family: 'Cairo', sans-serif;
+        }
+        .project-hover {
+            transition: all 0.3s ease;
+        }
+        .project-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        .chatbot-toggle {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 100;
+        }
+        .chatbot-container {
+            position: fixed;
+            bottom: 90px;
+            right: 30px;
+            width: 350px;
+            height: 500px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            transform: translateY(20px);
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.3s ease;
+            z-index: 100;
+        }
+        .chatbot-container.active {
+            transform: translateY(0);
+            opacity: 1;
+            pointer-events: all;
+        }
+        @media (max-width: 768px) {
+            .chatbot-container {
+                width: calc(100% - 40px);
+                right: 20px;
+            }
+        }
+    </style>
+</head>
+<body class="bg-white">
+    <!-- Navigation -->
+    <nav class="bg-white border-b border-gray-100 fixed w-full z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20 items-center">
+                <div class="flex-shrink-0 flex items-center">
+                    <span class="text-2xl font-bold tracking-tight">VYBE</span>
+                </div>
+                <div class="flex items-center space-x-2">
+                    <button class="lang-switcher" data-lang="ar">AR</button>
+                    <span>|</span>
+                    <button class="lang-switcher" data-lang="en">EN</button>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-center space-x-8 rtl-support">
+                        <a href="#home" class="text-gray-900 hover:text-gray-600 px-3 py-2 text-sm font-medium" data-en="Home" data-ar="الرئيسية">الرئيسية</a>
+                        <a href="#about" class="text-gray-900 hover:text-gray-600 px-3 py-2 text-sm font-medium" data-en="About" data-ar="من نحن">من نحن</a>
+                        <a href="#services" class="text-gray-900 hover:text-gray-600 px-3 py-2 text-sm font-medium" data-en="Services" data-ar="الخدمات">الخدمات</a>
+                        <a href="#portfolio" class="text-gray-900 hover:text-gray-600 px-3 py-2 text-sm font-medium" data-en="Portfolio" data-ar="الأعمال">الأعمال</a>
+                        <a href="#contact" class="text-gray-900 hover:text-gray-600 px-3 py-2 text-sm font-medium" data-en="Contact" data-ar="تواصل">تواصل</a>
+                    </div>
+                </div>
+                <div class="md:hidden">
+                    <button type="button" class="inline-flex items-center justify-center p-2 rounded-md text-gray-700" aria-controls="mobile-menu" aria-expanded="false">
+                        <span class="sr-only">Open main menu</span>
+                        <svg class="block h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="bg-black min-h-screen flex items-center justify-center text-white pt-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24">
+            <div class="text-center">
+                <h1 class="text-5xl md:text-7xl font-bold mb-6 tracking-tight" data-en="VYBE" data-ar="VYBE">VYBE</h1>
+                <p class="text-xl md:text-2xl font-light mb-12" data-en="Every space has its VYBE" data-ar="لكل مساحة إحساسها">لكل مساحة إحساسها</p>
+                <a href="#contact" class="inline-block bg-white text-black px-8 py-3 rounded-sm font-medium hover:bg-gray-100 transition duration-300" data-en="Start Your Project" data-ar="ابدأ مشروعك">ابدأ مشروعك</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-2 gap-16 items-center">
+                <div>
+                    <h2 class="text-3xl font-bold mb-8" data-en="Our Philosophy" data-ar="فلسفتنا">فلسفتنا</h2>
+                    <p class="text-gray-700 mb-6 leading-relaxed" data-en="At VYBE, we believe that great design begins with feeling — yet finds its strength in form and function. We start by uncovering the emotional core of each project, then translate it into shapes and functions that bring spaces to life." data-ar="في VYBE نؤمن أن التصميم العظيم يبدأ من الإحساس، لكنه يجد قوته في الشكل والوظيفة. ننطلق من الجوهر العاطفي لكل مشروع، ثم نحوّله إلى أشكال ووظائف تُحيي المكان وتمنحه حضورًا حيًا.">في VYBE نؤمن أن التصميم العظيم يبدأ من الإحساس، لكنه يجد قوته في الشكل والوظيفة. ننطلق من الجوهر العاطفي لكل مشروع، ثم نحوّله إلى أشكال ووظائف تُحيي المكان وتمنحه حضورًا حيًا.</p>
+                    <p class="text-gray-700 mb-6 leading-relaxed" data-en="We place story before visuals, and essence before form. Every project is a journey where we dive into its emotional core, transforming feeling into tangible spaces that endure." data-ar="نضع القصة قبل الصورة، والجوهر قبل الشكل. فكل مشروع هو رحلة نغوص خلالها في عمقه العاطفي، لنحوّل الإحساس إلى واقع ملموس يدوم طويلًا.">نضع القصة قبل الصورة، والجوهر قبل الشكل. فكل مشروع هو رحلة نغوص خلالها في عمقه العاطفي، لنحوّل الإحساس إلى واقع ملموس يدوم طويلًا.</p>
+                    <p class="text-gray-700 leading-relaxed" data-en="What began as a personal passion has grown into a full-service interior design and architecture studio serving clients across Saudi Arabia and beyond — with one vision: to create timeless spaces filled with meaning." data-ar="ما بدأ كشغف شخصي نما ليصبح استوديو تصميم داخلي وتنفيذ متكامل، يخدم عملاءه في جميع أنحاء المملكة وخارجها، برؤية واحدة: أن نصنع مساحات خالدة، مفعمة بالمعنى.">ما بدأ كشغف شخصي نما ليصبح استوديو تصميم داخلي وتنفيذ متكامل، يخدم عملاءه في جميع أنحاء المملكة وخارجها، برؤية واحدة: أن نصنع مساحات خالدة، مفعمة بالمعنى.</p>
+                </div>
+                <div class="relative">
+                    <div class="bg-gray-100 h-96 w-full"></div>
+                    <div class="absolute -bottom-8 -left-8 bg-black text-white p-8 w-3/4">
+                        <h3 class="text-xl font-bold mb-2" data-en="Shahad" data-ar="شهد">شهد</h3>
+                        <p class="text-gray-300" data-en="Founder & Interior Architect" data-ar="المؤسسة ومهندسة العمارة الداخلية">المؤسسة ومهندسة العمارة الداخلية</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-bold mb-16 text-center" data-en="Our Services" data-ar="خدماتنا">خدماتنا</h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-white p-8 border border-gray-100 hover:border-gray-300 transition duration-300">
+                    <div class="text-4xl mb-6">01</div>
+                    <h3 class="text-xl font-bold mb-4" data-en="Interior Design" data-ar="التصميم الداخلي">التصميم الداخلي</h3>
+                    <p class="text-gray-700" data-en="Residential and commercial interior design services — from concept and layout to mood boards, material selection, and detailed drawings." data-ar="خدمات تصميم داخلي سكني وتجاري من الفكرة والتوزيع إلى المخططات التفصيلية.">خدمات تصميم داخلي سكني وتجاري من الفكرة والتوزيع إلى المخططات التفصيلية.</p>
+                </div>
+                <div class="bg-white p-8 border border-gray-100 hover:border-gray-300 transition duration-300">
+                    <div class="text-4xl mb-6">02</div>
+                    <h3 class="text-xl font-bold mb-4" data-en="Build & Fit-out" data-ar="التنفيذ">التنفيذ</h3>
+                    <p class="text-gray-700" data-en="Complete implementation solutions — finishing, furnishing, and installation until handover." data-ar="حلول تنفيذ متكاملة تشطيب، تجهيز، وتركيب حتى التسليم النهائي.">حلول تنفيذ متكاملة تشطيب، تجهيز، وتركيب حتى التسليم النهائي.</p>
+                </div>
+                <div class="bg-white p-8 border border-gray-100 hover:border-gray-300 transition duration-300">
+                    <div class="text-4xl mb-6">03</div>
+                    <h3 class="text-xl font-bold mb-4" data-en="Supervision" data-ar="الإشراف">الإشراف</h3>
+                    <p class="text-gray-700" data-en="On-site supervision to ensure quality and alignment with design standards." data-ar="إشراف ميداني يضمن جودة التنفيذ والتزام المشروع بالتصميم المعتمد.">إشراف ميداني يضمن جودة التنفيذ والتزام المشروع بالتصميم المعتمد.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section id="portfolio" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-bold mb-16 text-center" data-en="Selected Works" data-ar="أعمال مختارة">أعمال مختارة</h2>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="project-hover">
+                    <div class="bg-gray-100 h-64 mb-4"></div>
+                    <h3 class="text-xl font-bold mb-2">Al Faya Residence</h3>
+                    <p class="text-gray-700">Desert-inspired luxury villa in Dubai</p>
+                </div>
+                <div class="project-hover">
+                    <div class="bg-gray-100 h-64 mb-4"></div>
+                    <h3 class="text-xl font-bold mb-2">The Minimal Office</h3>
+                    <p class="text-gray-700">Co-working space in London</p>
+                </div>
+                <div class="project-hover">
+                    <div class="bg-gray-100 h-64 mb-4"></div>
+                    <h3 class="text-xl font-bold mb-2">Urban Oasis</h3>
+                    <p class="text-gray-700">Penthouse apartment in New York</p>
+                </div>
+                <div class="project-hover">
+                    <div class="bg-gray-100 h-64 mb-4"></div>
+                    <h3 class="text-xl font-bold mb-2">Coastal Retreat</h3>
+                    <p class="text-gray-700">Beach house in Malibu</p>
+                </div>
+                <div class="project-hover">
+                    <div class="bg-gray-100 h-64 mb-4"></div>
+                    <h3 class="text-xl font-bold mb-2">The Glass Pavilion</h3>
+                    <p class="text-gray-700">Event space in Berlin</p>
+                </div>
+                <div class="project-hover">
+                    <div class="bg-gray-100 h-64 mb-4"></div>
+                    <h3 class="text-xl font-bold mb-2">View All Projects →</h3>
+                    <p class="text-gray-700">Explore our complete portfolio</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-2 gap-16">
+                <div>
+                    <h2 class="text-3xl font-bold mb-8" data-en="Get In Touch" data-ar="تواصل معنا">تواصل معنا</h2>
+                    <p class="text-gray-700 mb-8 leading-relaxed" data-en="From feelings to form, from concept to reality — we serve clients across Saudi Arabia and beyond." data-ar="من الإحساس إلى التصميم، ومن الفكرة إلى الواقع، نخدم عملاءنا في جميع مناطق المملكة وحول العالم.">من الإحساس إلى التصميم، ومن الفكرة إلى الواقع، نخدم عملاءنا في جميع مناطق المملكة وحول العالم.</p>
+                    <div class="mb-8">
+                        <h3 class="text-lg font-bold mb-2" data-en="Email" data-ar="البريد الإلكتروني">البريد الإلكتروني</h3>
+                        <p class="text-gray-700">hello@vybe-studio.com</p>
+                    </div>
+                    <div class="mb-8">
+                        <h3 class="text-lg font-bold mb-2" data-en="Phone" data-ar="رقم الجوال">رقم الجوال</h3>
+                        <p class="text-gray-700">+1 (555) 123-4567</p>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold mb-2" data-en="Social" data-ar="وسائل التواصل">وسائل التواصل</h3>
+                        <div class="flex space-x-4">
+                            <a href="#" class="text-gray-700 hover:text-black flex items-center">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-1" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                                </svg>
+                                Instagram
+                            </a>
+                            <a href="https://www.behance.net/Hiqaf" class="text-gray-700 hover:text-black flex items-center">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-1" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M22 7h-7v-2h7v2zm1.726 10c-.442 1.297-2.029 3-5.101 3-3.074 0-5.564-1.729-5.564-5.675 0-3.91 2.325-5.92 5.466-5.92 3.082 0 4.964 1.782 5.375 4.426.078.506.109 1.188.109 1.783 0 2.608-.203 4.37-.203 4.37h-6.742c.204.8 1.188 2.26 3.063 2.26 1.324 0 2.324-.627 2.707-1.674h2.666zm-7.687-4.354h3.108c-.122 1.793-1.089 3.075-3.063 3.075-1.961 0-3.057-1.311-3.057-3.075s1.096-3.075 3.057-3.075c1.911 0 3.013 1.318 3.063 3.075zm-6.977-5.646v13.646h-3.159v-13.646h3.159zm-5.442 0h3.16v13.646h-3.16v-13.646z"/>
+                                </svg>
+                                Behance
+                            </a>
+                            <a href="#" class="text-gray-700 hover:text-black flex items-center">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-1" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/>
+                                </svg>
+                                TikTok
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <form class="space-y-6">
+                        <div>
+                            <label for="name" class="block text-sm font-medium text-gray-700 mb-1" data-en="Name" data-ar="الاسم">الاسم</label>
+                            <input type="text" id="name" name="name" class="w-full px-4 py-2 border border-gray-300 focus:outline-none focus:border-black">
+                        </div>
+                        <div>
+                            <label for="email" class="block text-sm font-medium text-gray-700 mb-1" data-en="Email" data-ar="البريد الإلكتروني">البريد الإلكتروني</label>
+                            <input type="email" id="email" name="email" class="w-full px-4 py-2 border border-gray-300 focus:outline-none focus:border-black">
+                        </div>
+                        <div>
+                            <label for="project-type" class="block text-sm font-medium text-gray-700 mb-1" data-en="Project Type" data-ar="نوع المشروع">نوع المشروع</label>
+                            <select id="project-type" name="project-type" class="w-full px-4 py-2 border border-gray-300 focus:outline-none focus:border-black">
+                                <option value="">اختر نوع المشروع</option>
+                                <option value="residential">سكني</option>
+                                <option value="commercial">تجاري</option>
+                                <option value="architecture">معماري</option>
+                                <option value="other">أخرى</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="message" class="block text-sm font-medium text-gray-700 mb-1" data-en="Message" data-ar="الرسالة">الرسالة</label>
+                            <textarea id="message" name="message" rows="4" class="w-full px-4 py-2 border border-gray-300 focus:outline-none focus:border-black"></textarea>
+                        </div>
+                        <div class="flex items-center space-x-4">
+                            <button type="submit" class="bg-black text-white px-6 py-3 font-medium hover:bg-gray-800 transition duration-300" data-en="Submit" data-ar="إرسال">إرسال</button>
+                            <a href="https://wa.me/15551234567" class="inline-flex items-center bg-green-500 text-white px-6 py-3 font-medium hover:bg-green-600 transition duration-300" data-en="WhatsApp Chat" data-ar="محادثة واتساب">
+                                محادثة واتساب
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div class="md:col-span-2">
+                    <h3 class="text-2xl font-bold mb-4">VYBE</h3>
+                    <p class="text-gray-400">Every space has its VYBE</p>
+                </div>
+                <div>
+                    <h4 class="text-sm font-semibold uppercase tracking-wider mb-4">Navigation</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#home" class="text-gray-400 hover:text-white transition duration-300">Home</a></li>
+                        <li><a href="#about" class="text-gray-400 hover:text-white transition duration-300">About</a></li>
+                        <li><a href="#services" class="text-gray-400 hover:text-white transition duration-300">Services</a></li>
+                        <li><a href="#portfolio" class="text-gray-400 hover:text-white transition duration-300">Portfolio</a></li>
+                        <li><a href="#contact" class="text-gray-400 hover:text-white transition duration-300">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-sm font-semibold uppercase tracking-wider mb-4">Connect</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition duration-300 flex items-center">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-2" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                            </svg>
+                            Instagram
+                        </a></li>
+                        <li><a href="https://www.behance.net/Hiqaf" class="text-gray-400 hover:text-white transition duration-300 flex items-center">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-2" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M22 7h-7v-2h7v2zm1.726 10c-.442 1.297-2.029 3-5.101 3-3.074 0-5.564-1.729-5.564-5.675 0-3.91 2.325-5.92 5.466-5.92 3.082 0 4.964 1.782 5.375 4.426.078.506.109 1.188.109 1.783 0 2.608-.203 4.37-.203 4.37h-6.742c.204.8 1.188 2.26 3.063 2.26 1.324 0 2.324-.627 2.707-1.674h2.666zm-7.687-4.354h3.108c-.122 1.793-1.089 3.075-3.063 3.075-1.961 0-3.057-1.311-3.057-3.075s1.096-3.075 3.057-3.075c1.911 0 3.013 1.318 3.063 3.075zm-6.977-5.646v13.646h-3.159v-13.646h3.159zm-5.442 0h3.16v13.646h-3.16v-13.646z"/>
+                            </svg>
+                            Behance
+                        </a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition duration-300 flex items-center">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-2" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 0c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm-2 16h-2v-6h2v6zm-1-6.891c-.607 0-1.1-.496-1.1-1.109 0-.612.492-1.109 1.1-1.109s1.1.497 1.1 1.109c0 .613-.493 1.109-1.1 1.109zm8 6.891h-1.998v-2.861c0-1.881-2.002-1.722-2.002 0v2.861h-2v-6h2v1.093c.872-1.616 4-1.736 4 1.548v3.359z"/>
+                            </svg>
+                            TikTok
+                        </a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-gray-500 text-sm">© 2023 VYBE Studio. All rights reserved.</p>
+                <div class="flex space-x-6 mt-4 md:mt-0">
+                    <a href="#" class="text-gray-500 hover:text-white text-sm">Privacy Policy</a>
+                    <a href="#" class="text-gray-500 hover:text-white text-sm">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Chatbot Toggle -->
+    <button class="chatbot-toggle bg-black text-white rounded-full w-16 h-16 flex items-center justify-center shadow-lg">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+        </svg>
+    </button>
+
+    <!-- Chatbot Container -->
+    <div class="chatbot-container">
+        <div class="h-full flex flex-col">
+            <div class="bg-black text-white p-4 flex justify-between items-center">
+                <h3 class="font-bold">VYBE Assistant</h3>
+                <button class="chatbot-close text-white">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                        <path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd" />
+                    </svg>
+                </button>
+            </div>
+            <div class="flex-1 p-4 overflow-y-auto">
+                <div class="mb-4">
+                    <div class="bg-gray-100 p-3 rounded-lg inline-block max-w-xs">
+                        <p class="text-sm">Hello! I'm the VYBE assistant. How can I help you today?</p>
+                    </div>
+                </div>
+            </div>
+            <div class="p-4 border-t border-gray-200">
+                <div class="flex">
+                    <input type="text" placeholder="Type your message..." class="flex-1 border border-gray-300 rounded-l-lg px-4 py-2 focus:outline-none focus:border-black">
+                    <button class="bg-black text-white px-4 py-2 rounded-r-lg hover:bg-gray-800 transition duration-300">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-8.707l-3-3a1 1 0 00-1.414 1.414L10.586 9H7a1 1 0 100 2h3.586l-1.293 1.293a1 1 0 101.414 1.414l3-3a1 1 0 000-1.414z" clip-rule="evenodd" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Language switching functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set Arabic as default
+            document.body.dir = 'rtl';
+            document.body.classList.add('rtl-support');
+            
+            // Language switcher click handler
+            document.querySelectorAll('.lang-switcher').forEach(button => {
+                button.addEventListener('click', function() {
+                    const lang = this.getAttribute('data-lang');
+                    
+                    // Update body direction
+                    document.body.dir = lang === 'ar' ? 'rtl' : 'ltr';
+                    document.body.classList.toggle('rtl-support', lang === 'ar');
+                    
+                    // Update navigation text
+                    document.querySelectorAll('[data-ar], [data-en]').forEach(el => {
+                        el.textContent = el.getAttribute(`data-${lang}`);
+                    });
+                    
+                    // Update all other text elements (you would add data attributes to all text elements)
+                    // This is a simplified example - in a real implementation you'd need to add
+                    // data-ar and data-en attributes to all text elements that need translation
+                });
+            });
+        });
+
+        // Chatbot functionality
+        const chatbotToggle = document.querySelector('.chatbot-toggle');
+        const chatbotClose = document.querySelector('.chatbot-close');
+        const chatbotContainer = document.querySelector('.chatbot-container');
+
+        chatbotToggle.addEventListener('click', () => {
+            chatbotContainer.classList.toggle('active');
+        });
+
+        chatbotClose.addEventListener('click', () => {
+            chatbotContainer.classList.remove('active');
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+                
+                // Close chatbot if open
+                chatbotContainer.classList.remove('active');
+            });
+        });
+
+        // Mobile menu toggle (placeholder - would need more implementation)
+        const mobileMenuButton = document.querySelector('button[aria-controls="mobile-menu"]');
+        mobileMenuButton.addEventListener('click', () => {
+            // This would toggle a mobile menu in a real implementation
+            console.log('Mobile menu clicked - would open menu in full implementation');
+        });
+    </script>
+</body>
+</html>
